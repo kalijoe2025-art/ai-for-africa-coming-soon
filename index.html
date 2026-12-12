@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI for Africa — coming soon</title>
+<meta name="description" content="Practical, local-first writing on building and using AI in Africa. By Jody Stoddart. Launching soon." />
+<meta property="og:title" content="AI for Africa — coming soon" />
+<meta property="og:description" content="Field notes on building and using AI in Africa, by Jody Stoddart. Launching soon." />
+<meta name="theme-color" content="#FF4B12" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=DM+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--orange:#ff4b12;--cream:#f2eedf;--ink:#151311;--pad:clamp(1.25rem,4vw,3.5rem)}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--orange);color:var(--cream);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;min-height:100svh}
+  body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'DM Mono',ui-monospace,monospace;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase}
+  .glow{position:fixed;width:46vmax;height:46vmax;left:0;top:0;margin:-23vmax 0 0 -23vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,214,170,.55),transparent 60%);pointer-events:none;z-index:1;transform:translate(50vw,40vh)}
+  header,main,footer{position:relative;z-index:2}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem var(--pad);border-bottom:1.5px solid var(--ink);color:var(--ink)}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.04em;display:inline-flex;align-items:baseline}
+  .logo i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--cream);margin-left:.1em}
+  main{flex:1;display:grid;align-content:center;padding:clamp(1.5rem,4vw,3rem) var(--pad);position:relative}
+  .eyebrow{display:inline-flex;gap:.6rem;align-items:center;color:var(--ink);margin-bottom:1rem}
+  .eyebrow b{width:.7rem;height:.7rem;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{transform:scale(.4);opacity:.4}}
+  h1{font-weight:800;font-size:clamp(4.6rem,21vw,23rem);line-height:.8;letter-spacing:-.06em;text-transform:uppercase;color:var(--cream)}
+  h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+  h1 .l>span{display:inline-block}
+  h1 .dot{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--ink);margin-left:.04em}
+  .row{display:grid;gap:1.75rem;margin-top:clamp(1.5rem,4vw,3rem)}
+  @media(min-width:900px){.row{grid-template-columns:1.1fr 1fr;align-items:end}}
+  .lede{font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;font-weight:600;max-width:34ch;color:var(--ink)}
+  .loader{margin-top:1.5rem;max-width:460px;color:var(--ink)}
+  .loader__top{display:flex;justify-content:space-between;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:1.35rem;margin-bottom:.5rem}
+  .bar{height:22px;border:2px solid var(--ink);border-radius:999px;padding:3px;background:rgba(255,255,255,.12)}
+  .bar>div{height:100%;width:0;border-radius:999px;background:var(--ink)}
+  .tags{position:relative;min-height:200px}
+  .tag{position:absolute;display:inline-block;padding:1rem 1.6rem 1.1rem;font-weight:800;font-size:clamp(1.3rem,2.4vw,2.1rem);letter-spacing:-.03em;line-height:1;rotate:var(--r);clip-path:polygon(0 0,100% 5%,98% 100%,2% 95%)}
+  .tag.a{--r:-5deg;top:0;left:2%;background:#fff;color:var(--orange)}
+  .tag.b{--r:3deg;top:70px;left:32%;background:var(--ink);color:var(--cream)}
+  .tag.c{--r:-2deg;top:136px;left:6%;background:var(--cream);color:var(--ink)}
+  .badge{position:absolute;right:var(--pad);top:clamp(1rem,3vw,2rem);width:clamp(100px,13vw,180px);aspect-ratio:1;z-index:3}
+  .badge svg{width:100%;height:100%;animation:spin 22s linear infinite;font-family:'DM Mono',monospace;font-size:11.5px;text-transform:uppercase;fill:var(--ink)}
+  .badge::after{content:"";position:absolute;inset:28%;border-radius:50%;background:var(--ink)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .marquee{background:var(--ink);color:var(--orange);border-block:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;position:relative;z-index:2}
+  .marquee .t{display:inline-flex;animation:mq 30s linear infinite}
+  .marquee .g{display:inline-flex;align-items:center;gap:2rem;padding:.9rem 1rem;font-weight:800;font-size:clamp(1.2rem,2.6vw,2rem);letter-spacing:-.02em;text-transform:uppercase}
+  .marquee .g i{width:.55em;height:.55em;border-radius:50%;background:var(--cream)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding:1.1rem var(--pad);color:var(--ink)}
+  footer a{border-bottom:2px solid var(--ink)}
+  footer a:hover{background:var(--ink);color:var(--orange)}
+  @media(prefers-reduced-motion:reduce){.badge svg,.marquee .t,.eyebrow b{animation:none}}
+  @media(prefers-reduced-motion:no-preference){.js h1 .l>span{transform:translateY(105%)}.js .fade{opacity:0}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="fade">
+  <a class="logo" href="/" aria-label="AI for Africa">AI for Africa<i></i></a>
+  <span class="mono">By Jody Stoddart · Johannesburg</span>
+</header>
+
+<main>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#c" textLength="498" lengthAdjust="spacing">Launching soon • Field notes on AI • Launching soon • </textPath></text></svg>
+  </div>
+
+  <p class="eyebrow mono fade"><b></b> Journal · Vol. 01 · In the works</p>
+  <h1 aria-label="Coming soon.">
+    <span class="l" aria-hidden="true"><span>Coming</span></span>
+    <span class="l" aria-hidden="true"><span>Soon<i class="dot"></i></span></span>
+  </h1>
+
+  <div class="row">
+    <div>
+      <p class="lede fade">Practical writing on building and using AI where we actually live: our languages, our payments, our power cuts, our people.</p>
+      <div class="loader fade" role="img" aria-label="Loading, almost there">
+        <div class="loader__top"><span>Loading the good stuff</span><span id="pct">0%</span></div>
+        <div class="bar"><div id="fill"></div></div>
+      </div>
+    </div>
+    <div class="tags" aria-hidden="true">
+      <span class="tag a">Build local.</span>
+      <span class="tag b">Ship small.</span>
+      <span class="tag c">Teach it forward.</span>
+    </div>
+  </div>
+</main>
+
+<div class="marquee" aria-hidden="true"><div class="t">
+  <div class="g"><span>AI for Africa</span><i></i><span>Local languages</span><i></i><span>Mobile money</span><i></i><span>WhatsApp-first</span><i></i><span>Small models</span><i></i><span>AI agents</span><i></i></div>
+  <div class="g"><span>AI for Africa</span><i></i><span>Local languages</span><i></i><span>Mobile money</span><i></i><span>WhatsApp-first</span><i></i><span>Small models</span><i></i><span>AI agents</span><i></i></div>
+</div></div>
+
+<footer class="mono fade">
+  <span>© <span id="yr">2026</span> Jody Stoddart</span>
+  <a href="https://jodystoddart.eu.org" target="_blank" rel="noopener">jodystoddart.eu.org ↗</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var pct = document.getElementById('pct'), fill = document.getElementById('fill');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var target = 92;
+  function set(v){ pct.textContent = Math.round(v) + '%'; fill.style.width = v + '%'; }
+  if (reduce || !window.gsap) { set(target); return; }
+
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.fromTo('h1 .l>span',{yPercent:105},{yPercent:0,duration:1.3,stagger:.12})
+    .fromTo('h1 .dot',{scale:0},{scale:1,duration:1,ease:'elastic.out(1,.5)'},'-=.7')
+    .fromTo('.fade',{opacity:0,y:20},{opacity:1,y:0,duration:.9,stagger:.07},'-=1')
+    .fromTo('.badge',{scale:.4,rotate:-120,opacity:0},{scale:1,rotate:0,opacity:1,duration:1.3},'-=1.1')
+    .fromTo('.tag',{y:60,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.9,stagger:.12,ease:'back.out(1.6)'},'-=.9');
+
+  // loader counts up, then stalls at 92% (it's a coming-soon page, after all)
+  var o = {v:0};
+  gsap.to(o,{v:target,duration:3.2,delay:.8,ease:'power2.out',onUpdate:function(){set(o.v)}});
+
+  // cursor glow + parallax
+  var gx = gsap.quickTo('.glow','x',{duration:.8,ease:'power3'}), gy = gsap.quickTo('.glow','y',{duration:.8,ease:'power3'});
+  var movers = gsap.utils.toArray('.tag,.badge').map(function(el,i){return {el:el,d:(i%3)+1,x:gsap.quickTo(el,'x',{duration:.9,ease:'power3'}),y:gsap.quickTo(el,'y',{duration:.9,ease:'power3'})}});
+  addEventListener('pointermove',function(e){
+    gx(e.clientX - innerWidth/2); gy(e.clientY - innerHeight/2);
+    var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5;
+    movers.forEach(function(m){m.x(nx*m.d*24); m.y(ny*m.d*24)});
+  });
+})();
+</script>
+</body>
+</html>
