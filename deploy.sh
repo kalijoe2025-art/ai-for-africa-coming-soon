@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 npx --yes wrangler pages project create tribeaffiliate --production-branch main 2>/dev/null || true
-npx --yes wrangler pages deploy . --project-name tribeaffiliate --branch main
+npx --yes wrangler pages deploy ./public --project-name tribeaffiliate --branch main
